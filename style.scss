@@ -1,26 +1,93 @@
-body{
+// Source styles. Compile to style.css with:  sass style.scss style.css
+
+$accent: green;
+$error: #b00020;
+$radius: 6px;
+
+// Box sizing that includes padding and border makes widths predictable.
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// Center the card on the page.
+body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    padding: 0;
+    min-height: 100vh; // min-height (not height) so long forms can still scroll
     margin: 0;
-    font-size: 1em;
-    flex-direction: column;
-}
-
-.index-table{
-    border: 1px solid green;
     padding: 1em;
+    font-family: system-ui, sans-serif;
+    font-size: 1em;
 }
 
-input{
-    height: 2em;
-}
-
-input[type="submit"]{
+.card {
     width: 100%;
-    background-color: transparent;
-    border: none;
-    outline: 1px groove green;
+    max-width: 24rem;
+    padding: 1.5em;
+    border: 1px solid $accent;
+    border-radius: $radius;
+
+    h1 {
+        margin-top: 0;
+    }
+}
+
+// Stacked label / input pairs.
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+
+    label {
+        font-weight: 600;
+    }
+
+    input {
+        height: 2.25em;
+        padding: 0 0.5em;
+        margin-bottom: 0.5em;
+        font: inherit;
+    }
+
+    button {
+        height: 2.5em;
+        margin-top: 0.5em;
+        font: inherit;
+        background-color: transparent;
+        border: 1px solid $accent;
+        border-radius: $radius;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $accent;
+            color: #fff;
+        }
+    }
+}
+
+// Feedback messages.
+.alert {
+    margin: 0 0 1em;
+    padding: 0.6em 0.8em;
+    border-radius: $radius;
+    list-style-position: inside;
+}
+
+.alert-success {
+    border: 1px solid $accent;
+    color: $accent;
+}
+
+.alert-error {
+    border: 1px solid $error;
+    color: $error;
+}
+
+.switch {
+    margin-bottom: 0;
+    text-align: center;
 }
